@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+pipeline_venv/
+.venv/
+.venv_truk_pipline/
+.venv_truck_size_2/
+
+# Local artifacts
+outputs/
+logs/
+combined_logs/
+data/
+test_images/
+truck_size_2/auto_outputs/
+truck_size_2/violations/
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.jpg
+*.jpeg
+*.png
+.codex
+
+# Model weights (keep local)
+weights/**/*.pt
+
+# Local debug/test images created during development
+Dump_Truck_(7097582821).jpg
+MAN_dump_truck_(2).jpg
+Peterbilt_truck_3.jpg

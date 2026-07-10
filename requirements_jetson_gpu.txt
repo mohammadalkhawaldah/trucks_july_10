@@ -1,0 +1,27 @@
+# Jetson Nano GPU-Enabled Requirements
+# For use with NVIDIA Jetson Nano running JetPack with CUDA support
+
+# PyTorch ARM64 (Jetson-optimized)
+# Get pre-built wheel: https://docs.nvidia.com/jetson/jetson-nano/user-guide/
+torch==2.5.1
+torchvision==0.20.1
+torchaudio==2.5.1
+
+# Ultralytics - YOLO (GPU acceleration)
+ultralytics==8.3.173
+
+# Data processing
+numpy==1.26.4
+pandas==2.2.3
+PyYAML==6.0.2
+
+# Image processing - OpenCV (GPU acceleration via system-installed CUDA-enabled version)
+opencv-python==4.10.0.84
+
+# Utilities
+Pillow==10.4.0
+tqdm==4.66.5
+
+# Optional: Performance monitoring
+# NOTE: Uncomment to monitor GPU usage during inference
+# nvidia-ml-py3>=7.2.0
