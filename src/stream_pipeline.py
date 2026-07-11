@@ -1059,6 +1059,15 @@ def _event_material(segmentation: dict[str, Any] | None) -> str:
     return str(dom) if dom else "n/a"
 
 
+def _segmentation_has_empty_label(segmentation: dict[str, Any] | None) -> bool:
+    if not isinstance(segmentation, dict):
+        return False
+    labels = segmentation.get("labels", [])
+    if isinstance(labels, list) and any(str(label).strip().lower() == "empty" for label in labels):
+        return True
+    return str(segmentation.get("dominant_label", "")).strip().lower() == "empty"
+
+
 def _event_size_display(cover_status: str, material: str) -> str:
     normalized_cover = str(cover_status).strip().lower()
     normalized_material = str(material).strip().lower()
@@ -1106,6 +1115,9 @@ def _event_violation_display(event: dict[str, Any], size_display: str | None = N
         return "False"
 
     if size_display == "0%" or str(event.get("size", "")).strip() == "0%":
+        return "False"
+
+    if _segmentation_has_empty_label(event.get("segmentation")):
         return "False"
 
     violation = bool(event.get("violation", False))
@@ -1238,7 +1250,7 @@ def _run_heavy_phases_on_crop(
                 raise
         
         segmentation = _parse_segmentation(seg_result, models.seg_names)
-        violation = True
+        violation = not _segmentation_has_empty_label(segmentation)
         
         # Clear GPU cache after heavy operation
         if config.USE_GPU and config.GPU_MEMORY_CLEAR_AFTER_INFERENCE:
